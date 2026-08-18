@@ -15,7 +15,7 @@ binds {
 
     // ----- Application Hotkeys -----
 
-    Mod+Q hotkey-overlay-title="Open Terminal" { spawn "foot"; }
+    Mod+Q hotkey-overlay-title="Open Terminal" { spawn "kitty"; }
     Mod+E hotkey-overlay-title="Open File Browser" { spawn "nautilus"; }
 
 
@@ -28,25 +28,35 @@ binds {
         spawn "vicinae" "open";
     }
 
-    Mod+W hotkey-overlay-title="Wallpaper" { spawn-sh "qs -c noctalia-shell ipc call wallpaper toggle"; }
-    Mod+N hotkey-overlay-title="Notification Center" { spawn-sh "qs -c noctalia-shell ipc call notifications toggleHistory"; }
+    Mod+W hotkey-overlay-title="Wallpaper" { spawn-sh "noctalia msg panel-toggle wallpaper"; }
+    Mod+N hotkey-overlay-title="Notification Center" { spawn-sh "noctalia msg panel-toggle control-center notifications"; }
+    // XF86RFKill hotkey-overlay-title="Do Not Disturb" {spawn-sh "noctalia msg notification-dnd-toggle"; }
 
     Mod+L hotkey-overlay-title="Powermenu" {
-        spawn-sh "qs -c noctalia-shell ipc call sessionMenu toggle";
+        spawn-sh "noctalia msg panel-toggle session";
     }
+
     Mod+Shift+L hotkey-overlay-title="Lock Screen" {
-        spawn-sh "qs -c noctalia-shell ipc call lockScreen lock";
+        spawn-sh "noctalia msg session lock";
     }
 
     Mod+Comma hotkey-overlay-title="Control Center" {
-        spawn-sh "qs -c noctalia-shell ipc call controlCenter toggle";
+        spawn-sh "noctalia msg panel-toggle control-center";
     }
-    Mod+Shift+Comma hotkey-overlay-title="Settings" {
-        spawn-sh "qs -c noctalia-shell ipc call settings toggle";
-    }
+    // Mod+Shift+Comma hotkey-overlay-title="Settings" {
+    //     spawn-sh "noctalia msg panel-toggle settings";
+    // }
 
     Mod+B hotkey-overlay-title="Battery" {
-        spawn-sh "qs -c noctalia-shell ipc call battery togglePanel";
+        spawn-sh "noctalia msg panel-toggle control-center power";
+    }
+
+    Mod+H hotkey-overlay-title="Home" {
+        spawn-sh "noctalia msg panel-toggle control-center home";
+    }
+
+    Mod+C hotkey-overlay-title="Clipboard Manager" {
+        spawn-sh "noctalia msg panel-toggle clipboard";
     }
 
 
@@ -55,16 +65,16 @@ binds {
 
     // ----- Audio Controls -----
 
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call volume increase"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call volume decrease"; }
-    XF86AudioMute        allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call volume muteOutput"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "noctalia msg volume-up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "noctalia msg volume-down"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "noctalia msg volume-mute"; }
 
-    XF86AudioPlay        allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call media playPause"; }
-    XF86AudioNext        allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call media next"; }
-    XF86AudioPrev        allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call media previous"; }
+    XF86AudioPlay        allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
+    XF86AudioNext        allow-when-locked=true { spawn-sh "noctalia msg media next"; }
+    XF86AudioPrev        allow-when-locked=true { spawn-sh "noctalia msg media previous"; }
 
-    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call brightness increase"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call brightness decrease"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "noctalia msg brightness-up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }
 
 
 
@@ -74,7 +84,7 @@ binds {
     Mod+Shift+C repeat=false { close-window; }
 
     Mod+F { maximize-column; }
-    Mod+C { center-column; }
+    Mod+Ctrl+C { center-column; }
 
     Mod+Shift+F { toggle-window-floating; }
     Mod+Shift+V { switch-focus-between-floating-and-tiling; }
@@ -126,7 +136,9 @@ binds {
 
     // Monitor Focusing
 
-
+    Mod+Alt+Ctrl+Shift+1 hotkey-overlay-title="Turn on/off eDP-1 (fw)" {spawn-sh "niri msg outputs | grep -n2 eDP | grep -q Disabled && { echo off; niri msg output eDP-1 on; } || { echo on; niri msg output eDP-1 off; }";}
+    Mod+Alt+Ctrl+Shift+2 hotkey-overlay-title="Turn on/off DP-9 (Spectre-GPU DP)" {spawn-sh "niri msg outputs | grep -n2 DP-9 | grep -q Disabled && { echo off; niri msg output DP-9 on; } || { echo on; niri msg output DP-9 off; }";}
+    
     Mod+Ctrl+Left  { focus-monitor-left; }
     Mod+Ctrl+Down  { focus-monitor-down; }
     Mod+Ctrl+Up    { focus-monitor-up; }

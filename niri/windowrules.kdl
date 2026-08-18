@@ -38,11 +38,17 @@ window-rule {
 // Firefox Picture-In-Picture
 window-rule {
     match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    match app-id=r#"zen$"# title="^Picture-in-Picture$"
     match app-id="zoom"
     open-floating true
 }
 
-
+// window-rule {
+//     // Matches the login window title, which often contains "Google" or "Sign in"
+//     match app-id=r#"firefox$"# title="^Sign in – Google Accounts$"
+//     open-floating true
+// }
+//
 
 
 // ----- extra windows -----
@@ -54,3 +60,19 @@ window-rule {
     opacity 1.0
 }
 
+// Floating noctalia settings window
+window-rule {
+  match app-id="dev.noctalia.Noctalia.Settings"
+  open-floating true
+  default-column-width { fixed 1080; }
+  default-window-height { fixed 920; }
+}
+
+debug {
+    honor-xdg-activation-with-invalid-serial
+}
+
+layer-rule {
+  match namespace="^noctalia-backdrop"
+  place-within-backdrop true
+}

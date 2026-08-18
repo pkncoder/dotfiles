@@ -6,17 +6,19 @@ input {
     }
     touchpad {
         natural-scroll
+        tap
+        dwt
     }
     mouse {
+        accel-speed -0.8
     }
     trackpoint {
     }
 
     warp-mouse-to-focus
 
-    focus-follows-mouse 
+    focus-follows-mouse max-scroll-amount="99%"
 }
-
 cursor {
     xcursor-theme "Bibata-Modern-Ice"
     xcursor-size 22
