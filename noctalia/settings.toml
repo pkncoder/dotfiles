@@ -1,0 +1,343 @@
+config_version = 19
+
+[audio]
+colorize_icons = true
+enable_overdrive = true
+spectrum_frame_rate = 30
+
+[bar]
+order = [ "Sidebar", "Topbar" ]
+
+    [bar.Sidebar]
+    capsule = true
+    center = [ "notifications", "clock" ]
+    end = [ "tray", "group:g1", "group:g2", "battery", "widget", "current" ]
+    position = "left"
+    reserve_space = false
+    scale = 1.1500000096857548
+    smart_auto_hide = true
+    start = [ "session", "clipboard", "workspaces" ]
+    thickness = 39
+
+        [[bar.Sidebar.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g1"
+        members = [ "bluetooth", "network" ]
+        opacity = 1.0
+        padding = 6.0
+
+        [[bar.Sidebar.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g2"
+        members = [ "volume", "brightness" ]
+        opacity = 1.0
+        padding = 6.0
+
+    [bar.Topbar]
+    center = [ "group:g2", "NotificationMediaSpacer", "media", "MediaNightlightSpacer", "widget_2" ]
+    enabled = true
+    end = []
+    margin_ends = "38%"
+    radius = 77
+    reserve_space = false
+    scale = 1.1500000096857548
+    smart_auto_hide = true
+    start = []
+    thickness = 32
+
+        [[bar.Topbar.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g2"
+        members = [ "wallpaper", "recorder", "bar_3" ]
+        opacity = 1.0
+        padding = 6.0
+
+[bluetooth]
+connection_notifications = true
+
+[control_center]
+hidden_tabs = [ "system", "screen-time" ]
+width = 600
+
+    [control_center.calendar]
+    show_events_card = false
+
+[desktop_widgets]
+schema_version = 2
+widget_order = [
+    "desktop-widget-0000000000000003",
+    "desktop-widget-0000000000000001",
+    "desktop-widget-0000000000000002",
+    "desktop-widget-0000000000000004",
+    "desktop-widget-0000000000000005",
+    "desktop-widget-0000000000000006",
+    "desktop-widget-0000000000000007"
+]
+
+    [desktop_widgets.grid]
+    cell_size = 8
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 184.0
+    box_width = 448.0
+    cx = 857.812255859375
+    cy = 1145.5
+    output = "WL-1"
+    placement_height = 1264.0
+    placement_width = 976.0
+    rotation = 0.0
+    type = "media_player"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+        album_art_background = false
+        audio_visualizer = false
+        background = false
+        hide_when_no_media = false
+        layout = "horizontal"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000002]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 115.32809448242188
+    cy = 1047.737548828125
+    output = "WL-1"
+    placement_height = 1264.0
+    placement_width = 976.0
+    rotation = 0.0
+    type = "calendar"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
+        background = true
+        show_events = false
+        show_events_location = false
+        show_week_numbers = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000003]
+    box_height = 208.0
+    box_width = 480.0
+    cx = 855.906005859375
+    cy = 1145.5
+    output = "WL-1"
+    placement_height = 1264.0
+    placement_width = 976.0
+    rotation = 0.0
+    type = "audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
+        background = true
+        background_opacity = 0.42999999999999999
+        background_padding = 17
+        background_radius = 24
+        bands = 36
+        centered = false
+        color_1 = "tertiary"
+        color_2 = "tertiary"
+        mirrored = false
+        reversed = true
+        show_wave = false
+        show_when_idle = false
+
+    [desktop_widgets.widget.desktop-widget-0000000000000004]
+    box_height = 272.0
+    box_width = 280.0
+    cx = 901.656005859375
+    cy = 150.09991455078125
+    output = "WL-1"
+    placement_height = 1264.0
+    placement_width = 976.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000004.settings]
+        background = false
+        circle = true
+        clock_style = "analog"
+        color = "on_surface"
+        show_seconds = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000005]
+    box_height = 72.0
+    box_width = 160.0
+    cx = 251.625
+    cy = 1212.6494140625
+    output = "WL-1"
+    placement_height = 1264.0
+    placement_width = 976.0
+    rotation = 0.0
+    type = "weather"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000005.settings]
+        background = false
+        color = "tertiary"
+        font_family = ""
+        shadow = false
+        show_forecast = false
+
+    [desktop_widgets.widget.desktop-widget-0000000000000006]
+    box_height = 120.0
+    box_width = 184.0
+    cx = 68.624992370605469
+    cy = 769.26220703125
+    output = "WL-1"
+    placement_height = 1264.0
+    placement_width = 976.0
+    rotation = 0.0
+    type = "sysmon"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000006.settings]
+        stat = "cpu_usage"
+        stat2 = "cpu_temp"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000007]
+    box_height = 120.0
+    box_width = 184.0
+    cx = 163.93748474121094
+    cy = 769.26220703125
+    output = "WL-1"
+    placement_height = 1264.0
+    placement_width = 976.0
+    rotation = 0.0
+    type = "sysmon"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000007.settings]
+        stat = "gpu_usage"
+        stat2 = "gpu_temp"
+
+[dock]
+colorize_icons = true
+enabled = true
+magnification_scale = 1.850000012665987
+pinned = [ "librewolf", "obsidian", "kitty", "org.gnome.Nautilus", "dev.noctalia.Noctalia" ]
+position = "right"
+radius = 12
+reserve_space = false
+show_dots = true
+smart_auto_hide = true
+
+[location]
+auto_locate = true
+
+[lockscreen]
+blur_intensity = 0.79999998211860657
+tint_intensity = 0.34999999217689037
+
+[osd]
+orientation = "vertical"
+position = "top_right"
+position_vertical = "center_right"
+
+[plugin_settings."thepunkoff/pomodoro"]
+long-break-duration = 30
+
+[plugins]
+enabled = [ "thepunkoff/pomodoro", "noctalia/umbriel-companion", "noctalia/screen_recorder" ]
+
+[shell]
+font_family = "JetBrainsMono Nerd Font"
+umbriel_audio_provider_enabled = true
+umbriel_overview_type_to_launch_enabled = true
+
+    [shell.animation]
+    speed = 1.3500000201165676
+
+    [shell.screen_corners]
+    enabled = true
+    size = 30
+
+    [shell.screenshot]
+    annotate = true
+
+    [shell.session]
+    grid = true
+    grid_columns = 1
+
+    [shell.shadow]
+    direction = "down_right"
+
+    [shell.window_switcher]
+    colorize_icons = true
+
+[theme]
+mode = "dark"
+source = "wallpaper"
+
+    [theme.templates]
+    builtin_ids = [ "kitty", "umbriel" ]
+    community_ids = [ "pywalfox", "obsidian" ]
+
+[wallpaper]
+directory = "/usr/share/omarchy/themes/"
+
+    [wallpaper.default]
+    path = "/usr/share/omarchy/themes/aura/backgrounds/1.png"
+
+    [wallpaper.last]
+    path = "/usr/share/omarchy/themes/aura/backgrounds/1.png"
+
+    [wallpaper.monitors.WL-1]
+    path = "/usr/share/omarchy/themes/aura/backgrounds/1.png"
+
+[weather]
+unit = "imperial"
+
+[widget.MediaNightlightSpacer]
+type = "spacer"
+
+[widget.NotificationMediaSpacer]
+type = "spacer"
+
+[widget.bar_3]
+type = "noctalia/umbriel-companion:bar"
+
+[widget.battery]
+display_mode = "graphic"
+scale = 0.85000000000000009
+show_label = false
+
+[widget.clock]
+anchor = true
+vertical_format = "{:%H\\n-\\n%M}"
+
+[widget.current]
+type = "thaer99ob/default-apps:current"
+
+[widget.media]
+anchor = true
+title_scroll = "always"
+
+[widget.network]
+show_label = false
+
+[widget.recorder]
+type = "noctalia/screen_recorder:recorder"
+
+[widget.volume]
+show_label = false
+
+[widget.widget]
+type = "tordex/nvtop:widget"
+
+[widget.widget_2]
+type = "thepunkoff/pomodoro:widget"
+
+[widget.workspaces]
+active_pill_size = 2.0
+font_family = "JetBrainsMono Nerd Font"
+inactive_pill_size = 0.95000000000000007
+labels_only_when_occupied = true
+pill_scale = 0.70000000000000007
+show_labels = false

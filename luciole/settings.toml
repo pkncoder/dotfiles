@@ -1,0 +1,6 @@
+schema_version = 1
+
+[browser]
+expandable_folders = true
+show_hidden = true
+view_mode = "list"

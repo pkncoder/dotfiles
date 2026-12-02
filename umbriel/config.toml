@@ -1,0 +1,44 @@
+# Umbriel starting configuration
+#
+# Copy this file to ~/.config/umbriel/config.toml. Most changes apply when the
+# file is saved. Check edits with `umbriel config validate`.
+#
+# Complete reference: https://docs.noctalia.dev/umbriel/
+#
+# Commented settings below are examples, not built-in defaults.
+
+# ==============================================================================
+# Includes
+
+# Optional split configuration
+# https://docs.noctalia.dev/umbriel/configuration/#include
+[include]
+files = [
+  "input.toml",
+  "keybinds.toml",
+  "scratchpads.toml",
+  "layouts.toml",
+  "windowRules.toml",
+  "layerRules.toml",
+  "outputs.toml"
+]
+
+[include.optional]
+files = ["noctalia.toml"]
+
+# ==============================================================================
+# General
+# Optional session examples. XWayland support is enabled by default.
+# https://docs.noctalia.dev/umbriel/configuration/#general
+#
+[general]
+autostart = ["noctalia"]
+mod_key = "Super"
+
+[appearance.blur]
+radius = 3
+
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"

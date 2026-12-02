@@ -1,0 +1,36 @@
+# General scratchpad (0)
+[[scratchpad]]
+name = "general"
+
+# Terminal scratchpad (F1)
+[[scratchpad]]
+name = "terminal"
+spawn_when_empty = "kitty --class scratch-btop btop & kitty --class scratch-nvtop nvtop"
+
+# Browser scratchpad (F2)
+[[scratchpad]]
+name = "browser"
+spawn_when_empty = "librewolf --name scratch-librewolf"
+
+# Music scratchpad (F3)
+[[scratchpad]]
+name = "music"
+spawn_when_empty = "spotify-launcher"
+
+# Context-specific window rules (will not affect regular app usage)
+[[window_rule]]
+match.app_id = "^scratch-btop$"
+default_scratchpad = "terminal"
+
+[[window_rule]]
+match.app_id = "^scratch-nvtop$"
+default_scratchpad = "terminal"
+
+[[window_rule]]
+# Umbriel matches against the string set by --name
+match.app_id = "^scratch-browser$"
+default_scratchpad = "browser"
+
+[[window_rule]]
+match.title = "^Spotify.*"
+default_scratchpad = "music"

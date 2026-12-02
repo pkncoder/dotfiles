@@ -1,0 +1,15 @@
+[input.keyboard]
+numlock_toggle = true
+
+# Focus can follow the pointer across tiled, floating, and pinned windows.
+#
+[input.focus]
+follows_mouse = "always" 
+
+[input.touchpad]
+enabled = true
+natural_scroll = true
+disable_while_typing = false
+
+[input.cursor]
+hide_timeout_ms = 8000
